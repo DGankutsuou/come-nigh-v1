@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "dev": "remotion studio",
+    "lint": "tsc --noEmit",
+    "render": "remotion render ComeNigh out/come_nigh.mp4",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
