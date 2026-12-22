@@ -1,0 +1,31 @@
+{
+  "name": "come_nigh_v",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DGankutsuou/come-nigh-v1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DGankutsuou/come-nigh-v1/issues"
+  },
+  "homepage": "https://github.com/DGankutsuou/come-nigh-v1#readme",
+  "description": "",
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "@remotion/noise": "^4.0.551",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}
