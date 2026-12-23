@@ -42,7 +42,6 @@ export interface TimelineData {
   skullAssets: SkullAssetPaths;
   /** Per-frame precomputed signals (length = totalFrames) */
   lyricDuck: number[];
-  lyricNeonEnvelope: number[];
   snareImpulse: number[];
   snareAnchorFrame: number[];
   beatImpulse: number[];
@@ -61,7 +60,6 @@ export interface FrameTimelineState {
   lyricProgress: number;
   lyricEnvelope: number;
   lyricDuck: number;
-  lyricNeonEnvelope: number;
   snareImpulse: number;
   snareAnchorFrame: number;
   beatImpulse: number;
@@ -246,7 +244,7 @@ export async function resolveSkullAssets(): Promise<SkullAssetPaths> {
 }
 
 /**
- * Precompute all deterministic per-frame audio, lyric, jaw-override, somber-neon,
+ * Precompute all deterministic per-frame audio, lyric, jaw-override,
  * scary-solo, and strictly-gated slow-motion eye curves once.
  */
 export function buildTimeline(
@@ -284,7 +282,7 @@ export function buildTimeline(
     }
   }
 
-  // Slow silky envelope strictly gated to actual lyric cues (drives both lyric neon and lyric eye gate)
+  // Slow silky envelope strictly gated to actual lyric cues (drives lyric eye gate)
   const lyricSlowEnv = new Array<number>(totalFrames).fill(0);
   for (const cue of cues) {
     const spanLen = Math.max(1, cue.endFrame - cue.startFrame);
@@ -390,14 +388,6 @@ export function buildTimeline(
       0,
       1,
     );
-  }
-
-  // Strictly gate somber lyric neon ONLY to actual lyric cues (0 during instrumentals,
-  // non-lyric mouth windows, and scary solo).
-  const lyricNeonEnvelope = new Array<number>(totalFrames).fill(0);
-  for (let f = 0; f < totalFrames; f++) {
-    lyricNeonEnvelope[f] =
-      scarySoloFactor[f] > 0.001 ? 0 : lyricSlowEnv[f];
   }
 
   // 6. Strict 4-Case Eye Gate & Ultra-Slow Motion Eye Intensity (ZERO fast blinking!)
@@ -548,7 +538,6 @@ export function buildTimeline(
     cues,
     skullAssets,
     lyricDuck,
-    lyricNeonEnvelope,
     snareImpulse,
     snareAnchorFrame,
     beatImpulse,
@@ -617,7 +606,6 @@ export function getFrameTimelineState(
     lyricProgress,
     lyricEnvelope,
     lyricDuck: timeline.lyricDuck[f] ?? 0,
-    lyricNeonEnvelope: timeline.lyricNeonEnvelope[f] ?? 0,
     snareImpulse: timeline.snareImpulse[f] ?? 0,
     snareAnchorFrame: timeline.snareAnchorFrame[f] ?? -1,
     beatImpulse: timeline.beatImpulse[f] ?? 0,

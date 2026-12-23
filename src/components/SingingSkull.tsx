@@ -8,7 +8,6 @@ export interface SingingSkullProps {
   jawLevel: number;
   eyeGate: number;
   eyeIntensity: number;
-  lyricNeonEnvelope: number;
   scarySoloFactor: number;
   scarySoloProgress: number;
   kickEnergy: number;
@@ -191,7 +190,6 @@ export const SingingSkull: React.FC<SingingSkullProps> = ({
   jawLevel,
   eyeGate,
   eyeIntensity,
-  lyricNeonEnvelope,
   scarySoloFactor,
   scarySoloProgress,
   kickEnergy,
@@ -256,16 +254,6 @@ export const SingingSkull: React.FC<SingingSkullProps> = ({
     0.48,
   );
 
-  // Somber slow 80s darkwave ambient neon haze — strictly active ONLY when lyric text is up!
-  const neonActive = clamp(lyricNeonEnvelope * (1 - scarySoloFactor), 0, 1);
-  const neonWaveA = 0.5 + 0.5 * Math.sin(timeSec * ((2 * Math.PI) / 8.0));
-  const neonWaveB = 0.5 + 0.5 * Math.sin(timeSec * ((2 * Math.PI) / 9.5) + 1.8);
-  // Positioned gracefully inside the CRT safe zone so distant nocturnal darkwave neon bleeds visibly behind the skull
-  const leftNeonX = 21 + noise2D('neon-left-x', frame * 0.0028, 2.1) * 4.5;
-  const leftNeonY = 46 + noise2D('neon-left-y', frame * 0.0024, 5.4) * 6.5;
-  const rightNeonX = 79 + noise2D('neon-right-x', frame * 0.0026, 8.3) * 4.5;
-  const rightNeonY = 48 + noise2D('neon-right-y', frame * 0.0022, 3.7) * 6.5;
-
   const baseImgStyle: React.CSSProperties = {
     position: 'absolute',
     inset: 0,
@@ -281,7 +269,7 @@ export const SingingSkull: React.FC<SingingSkullProps> = ({
       style={{
         position: 'absolute',
         inset: 0,
-        backgroundColor: '#050507',
+        backgroundColor: '#050505',
         overflow: 'hidden',
       }}
     >
@@ -395,70 +383,6 @@ export const SingingSkull: React.FC<SingingSkullProps> = ({
         )}
       </div>
 
-      {/* Somber 80s darkwave ambient neon haze — strictly ONLY active while lyrics are on screen */}
-      {neonActive > 0.003 && (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            pointerEvents: 'none',
-            opacity: neonActive,
-            mixBlendMode: 'screen',
-          }}
-        >
-          {/* Left edge distant midnight cyan-teal (#0e3b52) window-bleed haze */}
-          <div
-            style={{
-              position: 'absolute',
-              left: `${leftNeonX.toFixed(2)}%`,
-              top: `${leftNeonY.toFixed(2)}%`,
-              width: 700,
-              height: 580,
-              transform: 'translate(-50%, -50%)',
-              borderRadius: '50%',
-              opacity: lerp(0.38, 0.48, neonWaveA),
-              background:
-                'radial-gradient(ellipse at 48% 50%, rgba(28, 108, 146, 0.94) 0%, rgba(14, 59, 82, 0.78) 34%, rgba(16, 44, 78, 0.36) 62%, rgba(8, 20, 34, 0) 92%)',
-              filter: 'blur(48px)',
-            }}
-          />
-
-          {/* Right edge twilight indigo (#221a4a) & bruised dark violet (#3c1e4d) ambient bleed */}
-          <div
-            style={{
-              position: 'absolute',
-              left: `${rightNeonX.toFixed(2)}%`,
-              top: `${rightNeonY.toFixed(2)}%`,
-              width: 720,
-              height: 600,
-              transform: 'translate(-50%, -50%)',
-              borderRadius: '50%',
-              opacity: lerp(0.36, 0.46, neonWaveB),
-              background:
-                'radial-gradient(ellipse at 52% 48%, rgba(102, 52, 134, 0.92) 0%, rgba(60, 30, 77, 0.78) 34%, rgba(34, 26, 74, 0.46) 62%, rgba(16, 12, 34, 0) 92%)',
-              filter: 'blur(52px)',
-            }}
-          />
-
-          {/* Subtle cool twilight lower-edge ambient mist bridging left cyan and right violet */}
-          <div
-            style={{
-              position: 'absolute',
-              left: '50%',
-              bottom: -95,
-              width: 980,
-              height: 290,
-              transform: 'translateX(-50%)',
-              borderRadius: '50%',
-              opacity: 0.32,
-              background:
-                'radial-gradient(ellipse at 50% 60%, rgba(30, 78, 114, 0.78) 0%, rgba(60, 32, 86, 0.5) 48%, rgba(12, 16, 28, 0) 88%)',
-              filter: 'blur(40px)',
-            }}
-          />
-        </div>
-      )}
-
       {/* Suffocating pitch-black abyss vignette closing tightly over the skull/background during scary solo
           (mounted beneath VhsCamcorderHud so the cursed dim blood-red HUD stays eerily legible in the dark corners) */}
       {scarySoloFactor > 0.004 && (
@@ -469,13 +393,13 @@ export const SingingSkull: React.FC<SingingSkullProps> = ({
             pointerEvents: 'none',
             opacity: clamp(scarySoloFactor * 0.97, 0, 0.98),
             background:
-              'radial-gradient(ellipse 43% 53% at 50% 45%, rgba(0, 0, 0, 0) 22%, rgba(2, 0, 1, 0.64) 50%, rgba(0, 0, 0, 0.95) 75%, rgba(0, 0, 0, 1) 100%)',
+              'radial-gradient(ellipse 43% 53% at 50% 45%, rgba(0, 0, 0, 0) 22%, rgba(2, 0, 0, 0.64) 50%, rgba(0, 0, 0, 0.95) 75%, rgba(0, 0, 0, 1) 100%)',
             boxShadow: 'inset 0 0 130px rgba(0, 0, 0, 0.98)',
           }}
         />
       )}
 
-      {/* Subtle nocturnal cool charcoal atmospheric film veil (fades out into crushing abyss on scary solo) */}
+      {/* Subtle nocturnal matte charcoal veil (strictly monochrome, fades into abyss on scary solo) */}
       <div
         style={{
           position: 'absolute',
@@ -483,7 +407,7 @@ export const SingingSkull: React.FC<SingingSkullProps> = ({
           pointerEvents: 'none',
           opacity: 1 - scarySoloFactor,
           background:
-            'radial-gradient(ellipse 90% 84% at 50% 42%, rgba(14, 18, 26, 0.08) 0%, rgba(6, 7, 10, 0.16) 72%, rgba(4, 5, 7, 0.34) 100%)',
+            'radial-gradient(ellipse 90% 84% at 50% 42%, rgba(14, 14, 14, 0.06) 0%, rgba(6, 6, 6, 0.16) 72%, rgba(4, 4, 4, 0.34) 100%)',
         }}
       />
 
@@ -494,7 +418,7 @@ export const SingingSkull: React.FC<SingingSkullProps> = ({
           inset: 0,
           pointerEvents: 'none',
           background:
-            'linear-gradient(to bottom, rgba(5,5,7,0) 68%, rgba(4,4,6,0.52) 84%, rgba(3,3,5,0.9) 100%)',
+            'linear-gradient(to bottom, rgba(5,5,5,0) 68%, rgba(4,4,4,0.52) 84%, rgba(3,3,3,0.9) 100%)',
         }}
       />
     </div>

@@ -323,7 +323,7 @@ export const VhsGlitchEngine: React.FC<VhsGlitchEngineProps> = ({
         position: 'relative',
         width,
         height,
-        backgroundColor: '#030305',
+        backgroundColor: '#040404',
         overflow: 'hidden',
       }}
     >
@@ -403,7 +403,7 @@ export const VhsGlitchEngine: React.FC<VhsGlitchEngineProps> = ({
               inset: 0,
               opacity: sceneOpacity,
               clipPath: `inset(${band.topPct.toFixed(2)}% 0% ${bottomInset.toFixed(2)}% 0%)`,
-              backgroundColor: '#040406',
+              backgroundColor: '#040404',
               overflow: 'hidden',
               pointerEvents: 'none',
             }}
@@ -432,7 +432,7 @@ export const VhsGlitchEngine: React.FC<VhsGlitchEngineProps> = ({
           height: HEAD_SWITCH_PX,
           opacity: sceneOpacity * 0.95,
           overflow: 'hidden',
-          backgroundColor: '#040406',
+          backgroundColor: '#040404',
           pointerEvents: 'none',
         }}
       >
@@ -494,14 +494,14 @@ export const VhsGlitchEngine: React.FC<VhsGlitchEngineProps> = ({
         }}
       />
 
-      {/* Baseline melancholic nocturnal CRT vignette */}
+      {/* Baseline melancholic monochrome CRT vignette */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           pointerEvents: 'none',
           background:
-            'radial-gradient(ellipse 84% 80% at 50% 48%, rgba(0, 0, 0, 0) 48%, rgba(3, 4, 7, 0.44) 76%, rgba(1, 2, 4, 0.86) 100%)',
+            'radial-gradient(ellipse 84% 80% at 50% 48%, rgba(0, 0, 0, 0) 48%, rgba(4, 4, 4, 0.44) 76%, rgba(2, 2, 2, 0.86) 100%)',
           boxShadow: 'inset 0 0 72px rgba(0, 0, 0, 0.82)',
         }}
       />
@@ -515,7 +515,7 @@ export const VhsGlitchEngine: React.FC<VhsGlitchEngineProps> = ({
             pointerEvents: 'none',
             opacity: clamp(scarySoloFactor * 0.42, 0, 0.45),
             background:
-              'radial-gradient(ellipse 68% 66% at 50% 46%, rgba(0, 0, 0, 0) 46%, rgba(2, 0, 1, 0.65) 82%, rgba(0, 0, 0, 0.92) 100%)',
+              'radial-gradient(ellipse 68% 66% at 50% 46%, rgba(0, 0, 0, 0) 46%, rgba(2, 0, 0, 0.65) 82%, rgba(0, 0, 0, 0.92) 100%)',
           }}
         />
       )}

@@ -1,0 +1,22 @@
+# Dependencies & Python virtual environment
+node_modules/
+.venv/
+
+# Render outputs & Remotion cache
+out/
+out/*.png
+out/*.mp4
+.remotion/
+
+# Build artifacts
+dist/
+build/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Logs, OS files & environment secrets
+*.log
+.DS_Store
+.env

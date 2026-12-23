@@ -58,17 +58,17 @@ export const ComeNighVideo: React.FC = () => {
   }, [timeline, renderHandle]);
 
   if (!timeline) {
-    return <AbsoluteFill style={{ backgroundColor: '#030305' }} />;
+    return <AbsoluteFill style={{ backgroundColor: '#040404' }} />;
   }
 
   const state = getFrameTimelineState(timeline, frame);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#030305' }}>
+    <AbsoluteFill style={{ backgroundColor: '#040404' }}>
       {/* Audio track mounted once outside the VHS visual glitch pass */}
       <Audio src={staticFile('audio/come_nigh.mp3')} />
 
-      {/* Full composited VHS signal container: skull + somber lyric neon + lyrics + camcorder HUD */}
+      {/* Full composited VHS signal container: skull + lyrics + camcorder HUD */}
       <VhsGlitchEngine
         lyricDuck={state.lyricDuck}
         snareImpulse={state.snareImpulse}
@@ -82,7 +82,6 @@ export const ComeNighVideo: React.FC = () => {
           jawLevel={state.jawLevel}
           eyeGate={state.eyeGate}
           eyeIntensity={state.eyeIntensity}
-          lyricNeonEnvelope={state.lyricNeonEnvelope}
           scarySoloFactor={state.scarySoloFactor}
           scarySoloProgress={state.scarySoloProgress}
           kickEnergy={state.kickEnergy}
@@ -92,7 +91,6 @@ export const ComeNighVideo: React.FC = () => {
           activeLyric={state.activeLyric}
           lyricProgress={state.lyricProgress}
           lyricEnvelope={state.lyricEnvelope}
-          lyricNeonEnvelope={state.lyricNeonEnvelope}
         />
         <VhsCamcorderHud scarySoloFactor={state.scarySoloFactor} />
       </VhsGlitchEngine>
